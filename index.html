@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NETWORK_MANAGE — Login</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <div class="login-page">
+        <div class="login-hero" role="img" aria-label="Data center server racks">
+            <div class="login-hero-content">
+                <h2 class="login-msc-title">MSC TECHNOLOGIES</h2>
+                <p class="login-msc-line"><span class="login-msc-label">Mobile :</span> 9148102585, 8121203075</p>
+                <p class="login-msc-line">
+                    <span class="login-msc-label">Email :</span>
+                    <a href="mailto:msctechnologies111@gmail.com">msctechnologies111@gmail.com</a>
+                </p>
+                <p class="login-msc-line">
+                    <span class="login-msc-label">LOCATION :</span>
+                    <a href="https://maps.app.goo.gl/xsE8z79PEpdTwfZ68" target="_blank" rel="noopener noreferrer">https://maps.app.goo.gl/xsE8z79PEpdTwfZ68</a>
+                </p>
+                <p class="login-msc-promo">100% JOB PLACEMENT IN 90 DAYS</p>
+            </div>
+        </div>
+
+        <div class="login-panel">
+            <div class="login-brand">
+                <div class="login-logo">NET<span>WORK</span></div>
+                <h1 class="login-title">NETWORK_MANAGE</h1>
+            </div>
+
+            <form class="login-form" id="loginForm" action="dashboard.html" method="get">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" placeholder="Enter username" required
+                        autocomplete="username">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Enter password" required
+                        autocomplete="current-password">
+                </div>
+
+                <button type="submit" class="btn-login">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById("loginForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            window.location.href = "dashboard.html";
+        });
+    </script>
+</body>
+
+</html>

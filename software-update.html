@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NETWORK_MANAGE — Software Update</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body class="dashboard-layout">
+    <header class="site-header">
+        <div class="topbar">
+            <div class="topbar-brand">
+                <span class="topbar-logo">NETWORK</span>
+                <span class="topbar-title">NETWORK_MANAGE</span>
+            </div>
+            <div class="topbar-msc">
+                <div class="topbar-msc-title">MSC TECHNOLOGIES</div>
+                <div class="topbar-msc-contact">
+                    <span class="msc-line"><span class="msc-label">Mobile :</span> 9148102585, 8121203075</span>
+                    <span class="msc-line"><span class="msc-label">Email :</span>
+                        <a href="mailto:msctechnologies111@gmail.com">msctechnologies111@gmail.com</a></span>
+                    <span class="msc-line"><span class="msc-label">LOCATION :</span>
+                        <a href="https://maps.app.goo.gl/xsE8z79PEpdTwfZ68" target="_blank"
+                            rel="noopener noreferrer">Maps</a></span>
+                </div>
+            </div>
+            <div class="topbar-right">
+                <span class="topbar-icon" id="helpBtn" title="Help"><i class="fa-regular fa-circle-question"></i></span>
+                <a href="index.html" class="topbar-logout" title="Logout"><i
+                        class="fa-solid fa-right-from-bracket"></i> Logout</a>
+            </div>
+        </div>
+        <div class="promo-bar">
+            <p class="promo-red">100% JOB PLACEMENT IN 90 DAYS</p>
+        </div>
+    </header>
+
+    <div class="version-modal hidden" id="versionModal" role="dialog" aria-labelledby="versionModalTitle">
+        <div class="version-modal-box">
+            <button type="button" class="version-modal-close" id="closeVersionModal" aria-label="Close">&times;</button>
+            <h3 id="versionModalTitle">Application Information</h3>
+            <p>Application version <strong>8.2</strong></p>
+        </div>
+    </div>
+
+    <div class="app-body">
+        <nav class="sidebar" aria-label="Main navigation">
+            <a href="dashboard.html" class="nav-item">
+                <i class="fa-solid fa-gauge-high"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="software-update.html" class="nav-item active">
+                <i class="fa-solid fa-cloud-arrow-down"></i>
+                <span>Software Update</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fa-solid fa-server"></i>
+                <span>Device Management</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fa-solid fa-sliders"></i>
+                <span>Device Config</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fa-solid fa-clipboard-check"></i>
+                <span>Validate Config</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fa-solid fa-screwdriver-wrench"></i>
+                <span>Settings</span>
+            </a>
+        </nav>
+
+        <main class="main-content">
+            <div class="sw-header">
+                <h1>Software Update</h1>
+                <div class="dashboard-tabs sw-tabs">
+                    <a href="#" class="tab active" data-sw-tab="softwares">Softwares</a>
+                    <a href="#" class="tab" data-sw-tab="devices">Devices</a>
+                    <a href="#" class="tab" data-sw-tab="jobs">Software Jobs</a>
+                </div>
+            </div>
+
+            <!-- Softwares tab -->
+            <section class="sw-tab-panel active" id="tab-softwares">
+                <div class="card wizard-card">
+                    <h3>Upload software image</h3>
+                    <p class="wizard-desc">Select an image file to deploy to your devices.</p>
+
+                    <label class="upload-zone" id="uploadZone" for="imageFile">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <span class="upload-title">Drag & drop image file here</span>
+                        <span class="upload-sub">or click to browse</span>
+                        <input type="file" id="imageFile" accept=".img,.bin,.iso,.tar,.gz,.zip,image/*" hidden>
+                    </label>
+
+                    <div class="file-preview hidden" id="filePreview">
+                        <i class="fa-solid fa-file-image"></i>
+                        <div>
+                            <strong id="fileName"></strong>
+                            <span id="fileSize"></span>
+                        </div>
+                        <button type="button" class="btn-text" id="removeFile">Remove</button>
+                    </div>
+                </div>
+                <div class="wizard-actions">
+                    <button type="button" class="btn-primary" id="nextStep1" disabled>Next</button>
+                </div>
+            </section>
+
+            <!-- Devices tab -->
+            <section class="sw-tab-panel" id="tab-devices">
+                <div class="card wizard-card" id="devicesPanel">
+                    <h3>Select devices</h3>
+                    <p class="wizard-desc">Choose the devices that will receive this software update.</p>
+
+                    <div class="device-toolbar">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="selectAllDevices">
+                            Select all
+                        </label>
+                        <span class="device-count" id="deviceCount">0 selected</span>
+                    </div>
+
+                    <ul class="device-list" id="deviceList">
+                        <li>
+                            <label class="checkbox-label device-row">
+                                <input type="checkbox" class="device-checkbox" value="router-core-01">
+                                <span class="device-name">router-core-01</span>
+                                <span class="device-meta">Reachable · Ok</span>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="checkbox-label device-row">
+                                <input type="checkbox" class="device-checkbox" value="router-edge-02">
+                                <span class="device-name">router-edge-02</span>
+                                <span class="device-meta">Reachable · Ok</span>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="checkbox-label device-row">
+                                <input type="checkbox" class="device-checkbox" value="switch-dc-03">
+                                <span class="device-name">switch-dc-03</span>
+                                <span class="device-meta">Reachable · Ok</span>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="checkbox-label device-row">
+                                <input type="checkbox" class="device-checkbox" value="switch-access-04">
+                                <span class="device-name">switch-access-04</span>
+                                <span class="device-meta">Reachable · Warning</span>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="checkbox-label device-row">
+                                <input type="checkbox" class="device-checkbox" value="gateway-05">
+                                <span class="device-name">gateway-05</span>
+                                <span class="device-meta">Unreachable · Error</span>
+                            </label>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="card wizard-card hidden" id="schedulerPanel">
+                    <h3>Job scheduler</h3>
+                    <p class="wizard-desc">Enter a job name and choose when to run the update.</p>
+
+                    <div class="form-group job-name-field">
+                        <label for="jobName">Job name <span class="required" aria-hidden="true">*</span></label>
+                        <input type="text" id="jobName" placeholder="Enter job name" maxlength="128" required
+                            aria-required="true">
+                        <p class="field-warning hidden" id="jobNameWarning" role="alert"></p>
+                    </div>
+
+                    <div class="schedule-options">
+                        <label class="radio-card">
+                            <input type="radio" name="scheduleType" value="now" id="runNow">
+                            <div class="radio-card-content">
+                                <i class="fa-solid fa-play"></i>
+                                <div>
+                                    <strong>Run now</strong>
+                                    <span>Start the software update job immediately</span>
+                                </div>
+                            </div>
+                        </label>
+                        <label class="radio-card">
+                            <input type="radio" name="scheduleType" value="schedule" id="scheduleLater">
+                            <div class="radio-card-content">
+                                <i class="fa-solid fa-calendar-clock"></i>
+                                <div>
+                                    <strong>Schedule</strong>
+                                    <span>Pick a date and time to run the job</span>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div class="schedule-fields hidden" id="scheduleFields">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="scheduleDate">Date</label>
+                                <input type="date" id="scheduleDate">
+                            </div>
+                            <div class="form-group">
+                                <label for="scheduleTime">Time</label>
+                                <input type="time" id="scheduleTime">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="job-summary hidden" id="jobSummary">
+                        <h4>Job summary</h4>
+                        <p><strong>Job name:</strong> <span id="summaryJobName">—</span></p>
+                        <p><strong>Image:</strong> <span id="summaryImage">—</span></p>
+                        <p><strong>Devices:</strong> <span id="summaryDevices">—</span></p>
+                        <p><strong>Run:</strong> <span id="summarySchedule">—</span></p>
+                    </div>
+                </div>
+
+                <div class="wizard-actions" id="devicesActions">
+                    <button type="button" class="btn-outline" id="backToSoftwares">Back</button>
+                    <button type="button" class="btn-primary" id="nextStep2" disabled>Next</button>
+                </div>
+                <div class="wizard-actions hidden" id="schedulerActions">
+                    <button type="button" class="btn-outline" id="backToDevices">Back</button>
+                    <button type="button" class="btn-primary" id="startJob" disabled>Start Job</button>
+                </div>
+            </section>
+
+            <!-- Software Jobs tab -->
+            <section class="sw-tab-panel" id="tab-jobs">
+                <div class="card jobs-card">
+                    <div class="jobs-toolbar">
+                        <div class="jobs-toolbar-left">
+                            <button type="button" class="btn-icon" title="Delete selected jobs" id="deleteJobs"
+                                disabled><i class="fa-regular fa-trash-can"></i></button>
+                            <button type="button" class="btn-icon btn-icon-active" title="Export jobs" id="exportJobs"><i
+                                    class="fa-solid fa-file-export"></i></button>
+                        </div>
+                        <div class="jobs-toolbar-right">
+                            <span id="jobsSelection">Selected 0 / Total <span id="jobsTotal">5</span></span>
+                            <button type="button" class="btn-toolbar-text" id="refreshJobs">
+                                <i class="fa-solid fa-arrows-rotate"></i> Refresh
+                            </button>
+                            <button type="button" class="btn-toolbar-text" id="toggleFilter">
+                                <i class="fa-solid fa-filter"></i> Filter
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table class="jobs-table">
+                            <thead>
+                                <tr>
+                                    <th class="col-check"><input type="checkbox" id="selectAllJobs"
+                                            aria-label="Select all jobs"></th>
+                                    <th>Job name</th>
+                                    <th>Status</th>
+                                    <th>Run status</th>
+                                    <th>Run time</th>
+                                    <th>Duration</th>
+                                </tr>
+                                <tr class="filter-row hidden" id="jobsFilterRow">
+                                    <th></th>
+                                    <th><input type="text" placeholder="Search" class="table-filter" id="filterJobName"></th>
+                                    <th>
+                                        <select class="table-filter" id="filterStatus">
+                                            <option value="">All</option>
+                                            <option>Completed</option>
+                                            <option>Running</option>
+                                            <option>Scheduled</option>
+                                        </select>
+                                    </th>
+                                    <th>
+                                        <select class="table-filter" id="filterRunStatus">
+                                            <option value="">All</option>
+                                            <option>Success</option>
+                                            <option>Failed</option>
+                                            <option>Pending</option>
+                                        </select>
+                                    </th>
+                                    <th></th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="jobsTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        let uploadedFile = null;
+
+        // Tab switching
+        const swTabs = document.querySelectorAll(".sw-tabs .tab");
+        const swPanels = document.querySelectorAll(".sw-tab-panel");
+
+        function switchTab(tabName) {
+            swTabs.forEach(function (t) {
+                t.classList.toggle("active", t.getAttribute("data-sw-tab") === tabName);
+            });
+            swPanels.forEach(function (p) {
+                p.classList.toggle("active", p.id === "tab-" + tabName);
+            });
+        }
+
+        swTabs.forEach(function (tab) {
+            tab.addEventListener("click", function (e) {
+                e.preventDefault();
+                switchTab(this.getAttribute("data-sw-tab"));
+            });
+        });
+
+        const urlTab = new URLSearchParams(window.location.search).get("tab");
+        if (urlTab) switchTab(urlTab);
+
+        // Step 1: file upload
+        const imageFile = document.getElementById("imageFile");
+        const uploadZone = document.getElementById("uploadZone");
+        const filePreview = document.getElementById("filePreview");
+        const nextStep1 = document.getElementById("nextStep1");
+
+        function handleFile(file) {
+            if (!file) return;
+            uploadedFile = file;
+            document.getElementById("fileName").textContent = file.name;
+            document.getElementById("fileSize").textContent =
+                (file.size / 1024 / 1024).toFixed(2) + " MB";
+            filePreview.classList.remove("hidden");
+            uploadZone.classList.add("hidden");
+            nextStep1.disabled = false;
+        }
+
+        imageFile.addEventListener("change", function () {
+            if (this.files[0]) handleFile(this.files[0]);
+        });
+
+        uploadZone.addEventListener("dragover", function (e) {
+            e.preventDefault();
+            uploadZone.classList.add("dragover");
+        });
+
+        uploadZone.addEventListener("dragleave", function () {
+            uploadZone.classList.remove("dragover");
+        });
+
+        uploadZone.addEventListener("drop", function (e) {
+            e.preventDefault();
+            uploadZone.classList.remove("dragover");
+            if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+        });
+
+        document.getElementById("removeFile").addEventListener("click", function () {
+            uploadedFile = null;
+            imageFile.value = "";
+            filePreview.classList.add("hidden");
+            uploadZone.classList.remove("hidden");
+            nextStep1.disabled = true;
+        });
+
+        nextStep1.addEventListener("click", function () {
+            switchTab("devices");
+        });
+
+        // Step 2: devices
+        const deviceCheckboxes = document.querySelectorAll(".device-checkbox");
+        const selectAll = document.getElementById("selectAllDevices");
+        const nextStep2 = document.getElementById("nextStep2");
+        const deviceCount = document.getElementById("deviceCount");
+        const devicesPanel = document.getElementById("devicesPanel");
+        const schedulerPanel = document.getElementById("schedulerPanel");
+        const devicesActions = document.getElementById("devicesActions");
+        const schedulerActions = document.getElementById("schedulerActions");
+
+        function updateDeviceSelection() {
+            const checked = document.querySelectorAll(".device-checkbox:checked");
+            const count = checked.length;
+            deviceCount.textContent = count + " selected";
+            nextStep2.disabled = count === 0;
+            selectAll.checked = count === deviceCheckboxes.length && count > 0;
+            selectAll.indeterminate = count > 0 && count < deviceCheckboxes.length;
+        }
+
+        deviceCheckboxes.forEach(function (cb) {
+            cb.addEventListener("change", updateDeviceSelection);
+        });
+
+        selectAll.addEventListener("change", function () {
+            deviceCheckboxes.forEach(function (cb) {
+                cb.checked = selectAll.checked;
+            });
+            updateDeviceSelection();
+        });
+
+        document.getElementById("backToSoftwares").addEventListener("click", function () {
+            switchTab("softwares");
+        });
+
+        nextStep2.addEventListener("click", function () {
+            devicesPanel.classList.add("hidden");
+            schedulerPanel.classList.remove("hidden");
+            devicesActions.classList.add("hidden");
+            schedulerActions.classList.remove("hidden");
+            updateJobSummary();
+        });
+
+        document.getElementById("backToDevices").addEventListener("click", function () {
+            devicesPanel.classList.remove("hidden");
+            schedulerPanel.classList.add("hidden");
+            devicesActions.classList.remove("hidden");
+            schedulerActions.classList.add("hidden");
+        });
+
+        // Step 3: scheduler
+        const runNow = document.getElementById("runNow");
+        const scheduleLater = document.getElementById("scheduleLater");
+        const scheduleFields = document.getElementById("scheduleFields");
+        const scheduleDate = document.getElementById("scheduleDate");
+        const scheduleTime = document.getElementById("scheduleTime");
+        const startJob = document.getElementById("startJob");
+        const jobSummary = document.getElementById("jobSummary");
+        const jobNameInput = document.getElementById("jobName");
+
+        function formatRunTime() {
+            const now = new Date();
+            const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+            const d = String(now.getDate()).padStart(2, "0");
+            const m = months[now.getMonth()];
+            const y = now.getFullYear();
+            let h = now.getHours();
+            const ampm = h >= 12 ? "PM" : "AM";
+            h = h % 12 || 12;
+            const min = String(now.getMinutes()).padStart(2, "0");
+            const sec = String(now.getSeconds()).padStart(2, "0");
+            return d + "-" + m + "-" + y + " " + h + ":" + min + ":" + sec + " " + ampm + " IST";
+        }
+
+        function checkStartJob() {
+            const hasJobName = jobNameInput.value.trim().length > 0;
+            let scheduleOk = false;
+            if (runNow.checked) scheduleOk = true;
+            else if (scheduleLater.checked) scheduleOk = scheduleDate.value && scheduleTime.value;
+
+            startJob.disabled = !(hasJobName && scheduleOk);
+
+            if (hasJobName && (runNow.checked || scheduleLater.checked)) {
+                jobSummary.classList.remove("hidden");
+                updateJobSummary();
+            } else if (!hasJobName) {
+                jobSummary.classList.add("hidden");
+            }
+        }
+
+        function showJobNameWarning(message) {
+            const warning = document.getElementById("jobNameWarning");
+            warning.textContent = message || "Please enter a job name before continuing.";
+            warning.classList.remove("hidden");
+            jobNameInput.classList.add("input-error");
+            jobNameInput.focus();
+        }
+
+        function hideJobNameWarning() {
+            document.getElementById("jobNameWarning").classList.add("hidden");
+            jobNameInput.classList.remove("input-error");
+        }
+
+        jobNameInput.addEventListener("input", function () {
+            if (jobNameInput.value.trim()) hideJobNameWarning();
+            checkStartJob();
+        });
+
+        function updateJobSummary() {
+            document.getElementById("summaryJobName").textContent =
+                jobNameInput.value.trim() || "—";
+            document.getElementById("summaryImage").textContent =
+                uploadedFile ? uploadedFile.name : "—";
+            const devices = Array.from(document.querySelectorAll(".device-checkbox:checked"))
+                .map(function (cb) { return cb.value; });
+            document.getElementById("summaryDevices").textContent =
+                devices.length ? devices.join(", ") : "—";
+            if (runNow.checked) {
+                document.getElementById("summarySchedule").textContent = "Run now";
+            } else if (scheduleLater.checked && scheduleDate.value && scheduleTime.value) {
+                document.getElementById("summarySchedule").textContent =
+                    scheduleDate.value + " at " + scheduleTime.value;
+            } else {
+                document.getElementById("summarySchedule").textContent = "—";
+            }
+        }
+
+        runNow.addEventListener("change", function () {
+            if (runNow.checked && !jobNameInput.value.trim()) {
+                runNow.checked = false;
+                showJobNameWarning("Please enter a job name before selecting Run now.");
+                checkStartJob();
+                return;
+            }
+            hideJobNameWarning();
+            scheduleFields.classList.add("hidden");
+            checkStartJob();
+        });
+
+        scheduleLater.addEventListener("change", function () {
+            if (scheduleLater.checked && !jobNameInput.value.trim()) {
+                scheduleLater.checked = false;
+                showJobNameWarning("Please enter a job name before selecting Schedule.");
+                checkStartJob();
+                return;
+            }
+            hideJobNameWarning();
+            scheduleFields.classList.remove("hidden");
+            checkStartJob();
+        });
+
+        scheduleDate.addEventListener("change", checkStartJob);
+        scheduleTime.addEventListener("change", checkStartJob);
+
+        const today = new Date().toISOString().split("T")[0];
+        scheduleDate.setAttribute("min", today);
+
+        const FAIL_REASONS = [
+            "Memory is full on device.",
+            "Device not reachable.",
+            "Insufficient disk space on device.",
+            "Software image verification failed."
+        ];
+        const JOBS_STORAGE_KEY = "networkManageJobs";
+
+        function loadJobs() {
+            try {
+                const stored = localStorage.getItem(JOBS_STORAGE_KEY);
+                if (stored) return JSON.parse(stored);
+            } catch (e) { /* ignore */ }
+            return null;
+        }
+
+        function saveJobs(jobs) {
+            localStorage.setItem(JOBS_STORAGE_KEY, JSON.stringify(jobs));
+        }
+
+        function getFailReason(jobIndex) {
+            return FAIL_REASONS[jobIndex % FAIL_REASONS.length];
+        }
+
+        function isEveryThirdJob(oneBasedIndex) {
+            return oneBasedIndex % 3 === 0;
+        }
+
+        function buildInitialJobs() {
+            const names = [
+                "auto_generated_job_name_Commit_1747732140",
+                "Activate_job_1747732080",
+                "Distribute_job_1747732020",
+                "Collect_image_job_1747731960",
+                "Distribute_job_1747731900",
+                "Upgrade_job_1747731840"
+            ];
+            const times = [
+                "20-May-2026 12:59:00 PM IST",
+                "20-May-2026 12:58:00 PM IST",
+                "20-May-2026 12:57:00 PM IST",
+                "20-May-2026 12:56:00 PM IST",
+                "20-May-2026 12:55:00 PM IST",
+                "20-May-2026 12:54:00 PM IST"
+            ];
+            const durations = ["00:00:51", "00:01:12", "00:02:30", "00:00:45", "00:01:05", "00:01:20"];
+            return names.map(function (name, i) {
+                const num = i + 1;
+                const failed = isEveryThirdJob(num);
+                return {
+                    id: "job_" + (1747732140 - i * 60),
+                    name: name,
+                    status: failed ? "Failed" : "Completed",
+                    runStatus: failed ? "Failed" : "Success",
+                    runTime: times[i],
+                    duration: durations[i],
+                    failReason: failed ? getFailReason(i) : null,
+                    devices: "router-core-01, switch-dc-03",
+                    image: "network_image_v2.bin"
+                };
+            });
+        }
+
+        function applyFailPattern(jobs) {
+            return jobs.map(function (job, i) {
+                if (isEveryThirdJob(i + 1)) {
+                    return Object.assign({}, job, {
+                        status: "Failed",
+                        runStatus: "Failed",
+                        failReason: job.failReason || getFailReason(i)
+                    });
+                }
+                if (job.status === "Scheduled" || job.status === "Running") {
+                    return Object.assign({}, job, { failReason: null });
+                }
+                return Object.assign({}, job, {
+                    status: "Completed",
+                    runStatus: job.runStatus === "Pending" ? "Pending" : "Success",
+                    failReason: null
+                });
+            });
+        }
+
+        let jobsList = applyFailPattern(loadJobs() || buildInitialJobs());
+        saveJobs(jobsList);
+
+        function statusBadgeHtml(text, kind) {
+            const icons = {
+                success: "fa-circle-check",
+                failed: "fa-circle-xmark",
+                running: "fa-spinner",
+                scheduled: "fa-clock",
+                pending: "fa-hourglass-half"
+            };
+            const icon = icons[kind] || icons.success;
+            return '<span class="status-badge ' + kind + '"><i class="fa-solid ' + icon + '"></i> ' + text + '</span>';
+        }
+
+        function statusKindFromText(status, runStatus) {
+            if (runStatus === "Failed" || status === "Failed") return "failed";
+            if (status === "Running") return "running";
+            if (status === "Scheduled") return "scheduled";
+            if (runStatus === "Pending") return "pending";
+            return "success";
+        }
+
+        function renderJobsTable() {
+            const tbody = document.getElementById("jobsTableBody");
+            tbody.innerHTML = "";
+            jobsList.forEach(function (job) {
+                const tr = document.createElement("tr");
+                if (job.isNew) tr.classList.add("job-new");
+                const kind = statusKindFromText(job.status, job.runStatus);
+                const runKind = job.runStatus === "Failed" ? "failed"
+                    : job.runStatus === "Pending" ? "pending" : "success";
+                tr.innerHTML =
+                    '<td><input type="checkbox" class="job-row-check" data-job-id="' + job.id + '"></td>' +
+                    '<td><a href="job-details.html?id=' + encodeURIComponent(job.id) + '" class="job-link">' +
+                    escapeHtml(job.name) + '</a></td>' +
+                    '<td>' + statusBadgeHtml(job.status, kind) + '</td>' +
+                    '<td>' + statusBadgeHtml(job.runStatus, runKind) + '</td>' +
+                    '<td>' + escapeHtml(job.runTime) + '</td>' +
+                    '<td>' + escapeHtml(job.duration) + '</td>';
+                tbody.appendChild(tr);
+            });
+            updateJobsSelection();
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement("div");
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        function addJobToTable(jobName, status, runStatus) {
+            const jobNumber = jobsList.length + 1;
+            const failed = isEveryThirdJob(jobNumber) && !scheduleLater.checked;
+            const devices = Array.from(document.querySelectorAll(".device-checkbox:checked"))
+                .map(function (cb) { return cb.value; }).join(", ");
+
+            const job = {
+                id: "job_" + Date.now(),
+                name: jobName,
+                status: failed ? "Failed" : (status === "Running" ? "Completed" : status),
+                runStatus: failed ? "Failed" : runStatus,
+                runTime: formatRunTime(),
+                duration: failed ? "00:00:18" : "—",
+                failReason: failed ? getFailReason(jobNumber - 1) : null,
+                devices: devices || "—",
+                image: uploadedFile ? uploadedFile.name : "—",
+                isNew: true
+            };
+
+            jobsList.unshift(job);
+            saveJobs(jobsList);
+            renderJobsTable();
+
+            if (typeof jobsFilterRow !== "undefined" && !jobsFilterRow.classList.contains("hidden")) {
+                applyJobFilters();
+            }
+        }
+
+        startJob.addEventListener("click", function () {
+            if (startJob.disabled) return;
+
+            const jobName = jobNameInput.value.trim();
+            const isScheduled = scheduleLater.checked;
+            const status = isScheduled ? "Scheduled" : "Running";
+            const runStatus = isScheduled ? "Pending" : "Success";
+
+            addJobToTable(jobName, status, runStatus);
+
+            // Reset scheduler UI for next run
+            jobNameInput.value = "";
+            runNow.checked = false;
+            scheduleLater.checked = false;
+            scheduleFields.classList.add("hidden");
+            jobSummary.classList.add("hidden");
+            startJob.disabled = true;
+            devicesPanel.classList.remove("hidden");
+            schedulerPanel.classList.add("hidden");
+            devicesActions.classList.remove("hidden");
+            schedulerActions.classList.add("hidden");
+
+            switchTab("jobs");
+        });
+
+        // Jobs table selection, delete, export
+        const selectAllJobs = document.getElementById("selectAllJobs");
+        const jobsSelection = document.getElementById("jobsSelection");
+        const deleteJobsBtn = document.getElementById("deleteJobs");
+        const exportJobsBtn = document.getElementById("exportJobs");
+
+        function getSelectedJobRows() {
+            return Array.from(document.querySelectorAll("#jobsTableBody tr")).filter(function (row) {
+                return row.querySelector(".job-row-check:checked");
+            });
+        }
+
+        function updateJobsSelection() {
+            const checked = document.querySelectorAll(".job-row-check:checked").length;
+            const total = document.querySelectorAll(".job-row-check").length;
+            jobsSelection.innerHTML = "Selected " + checked + " / Total <span id=\"jobsTotal\">" + total + "</span>";
+
+            deleteJobsBtn.disabled = checked === 0;
+            exportJobsBtn.disabled = total === 0;
+
+            const allChecked = checked === total && total > 0;
+            selectAllJobs.checked = allChecked;
+            selectAllJobs.indeterminate = checked > 0 && checked < total;
+        }
+
+        selectAllJobs.addEventListener("change", function () {
+            document.querySelectorAll(".job-row-check").forEach(function (cb) {
+                cb.checked = selectAllJobs.checked;
+            });
+            updateJobsSelection();
+        });
+
+        document.getElementById("jobsTableBody").addEventListener("change", function (e) {
+            if (e.target.classList.contains("job-row-check")) {
+                updateJobsSelection();
+            }
+        });
+
+        deleteJobsBtn.addEventListener("click", function () {
+            const rows = getSelectedJobRows();
+            if (rows.length === 0) return;
+            if (!confirm("Delete " + rows.length + " selected job(s)?")) return;
+            const idsToDelete = rows.map(function (row) {
+                return row.querySelector(".job-row-check").getAttribute("data-job-id");
+            });
+            jobsList = jobsList.filter(function (j) {
+                return idsToDelete.indexOf(j.id) === -1;
+            });
+            saveJobs(jobsList);
+            renderJobsTable();
+        });
+
+        function escapeCsv(val) {
+            const s = String(val).replace(/"/g, '""');
+            return s.includes(",") || s.includes('"') || s.includes("\n") ? '"' + s + '"' : s;
+        }
+
+        exportJobsBtn.addEventListener("click", function () {
+            const selected = getSelectedJobRows();
+            const rows = selected.length > 0
+                ? selected
+                : Array.from(document.querySelectorAll("#jobsTableBody tr"));
+
+            if (rows.length === 0) return;
+
+            const headers = ["Job name", "Status", "Run status", "Run time", "Duration"];
+            const lines = [headers.join(",")];
+
+            rows.forEach(function (row) {
+                const cells = row.cells;
+                lines.push([
+                    escapeCsv(cells[1].textContent.trim()),
+                    escapeCsv(cells[2].textContent.trim()),
+                    escapeCsv(cells[3].textContent.trim()),
+                    escapeCsv(cells[4].textContent.trim()),
+                    escapeCsv(cells[5].textContent.trim())
+                ].join(","));
+            });
+
+            const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "software_jobs_export.csv";
+            a.click();
+            URL.revokeObjectURL(url);
+        });
+
+        const jobsFilterRow = document.getElementById("jobsFilterRow");
+
+        renderJobsTable();
+        updateJobsSelection();
+        const filterJobName = document.getElementById("filterJobName");
+        const filterStatus = document.getElementById("filterStatus");
+        const filterRunStatus = document.getElementById("filterRunStatus");
+        const refreshJobsBtn = document.getElementById("refreshJobs");
+        const toggleFilterBtn = document.getElementById("toggleFilter");
+
+        function applyJobFilters() {
+            const nameQ = filterJobName.value.toLowerCase().trim();
+            const statusQ = filterStatus.value;
+            const runQ = filterRunStatus.value;
+
+            document.querySelectorAll("#jobsTableBody tr").forEach(function (row) {
+                const name = row.cells[1].textContent.toLowerCase();
+                const status = row.cells[2].textContent.trim();
+                const runStatus = row.cells[3].textContent.trim();
+                let show = true;
+                if (nameQ && !name.includes(nameQ)) show = false;
+                if (statusQ && !status.includes(statusQ)) show = false;
+                if (runQ && !runStatus.includes(runQ)) show = false;
+                row.style.display = show ? "" : "none";
+            });
+        }
+
+        function clearJobFilters() {
+            filterJobName.value = "";
+            filterStatus.value = "";
+            filterRunStatus.value = "";
+            document.querySelectorAll("#jobsTableBody tr").forEach(function (row) {
+                row.style.display = "";
+            });
+        }
+
+        toggleFilterBtn.addEventListener("click", function () {
+            const isHidden = jobsFilterRow.classList.toggle("hidden");
+            toggleFilterBtn.classList.toggle("active", !isHidden);
+            if (!isHidden) {
+                filterJobName.focus();
+                applyJobFilters();
+            }
+        });
+
+        filterJobName.addEventListener("input", applyJobFilters);
+        filterStatus.addEventListener("change", applyJobFilters);
+        filterRunStatus.addEventListener("change", applyJobFilters);
+
+        refreshJobsBtn.addEventListener("click", function () {
+            refreshJobsBtn.classList.add("spinning");
+            clearJobFilters();
+            jobsFilterRow.classList.add("hidden");
+            toggleFilterBtn.classList.remove("active");
+
+            jobsList.forEach(function (job, i) {
+                if (job.runStatus === "Failed") return;
+                if (job.status === "Running") job.status = "Completed";
+                if (job.runStatus === "Pending") job.runStatus = "Success";
+                if (job.duration === "—") {
+                    job.duration = "00:00:" + String(Math.floor(Math.random() * 59) + 1).padStart(2, "0");
+                }
+                if (job.isNew) job.runTime = formatRunTime();
+                delete job.isNew;
+            });
+            saveJobs(jobsList);
+            renderJobsTable();
+
+            setTimeout(function () {
+                refreshJobsBtn.classList.remove("spinning");
+            }, 600);
+        });
+    </script>
+    <script src="./help.js"></script>
+</body>
+
+</html>
